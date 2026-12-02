@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Каталог — GameUp</title>
+  <link rel="stylesheet" href="../styles/style.css" >
+  <link rel="stylesheet" href="../styles/catalog.css">
+</head>
+<body>
+  <header class="header">
+    <div class="container">
+      <div class="navigation">
+        <a class="logo" href="../index.html" aria-label="GameUp — главная">
+          <span class="logo_icon" aria-hidden="true">🎮</span>
+          <span>Game<span class="logo_accent">Up</span></span>
+        </a>
+
+        <nav class="nav" aria-label="Навигация">
+          <ul class="nav_list">
+            <li><a class="nav_link" href="../index.html">Главная</a></li>
+            <li><a class="nav_link nav_link_active" href="/catalog/">Каталог</a></li>
+          </ul>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main class="popular_items catalog_page">
+    <div class="container">
+      <div class="popular_items_heading">
+        <div>
+          <p class="new_games_eyebrow">GAMEUP STORE</p>
+          <h1 class="popular_items_title">Каталог игр</h1>
+        </div>
+      </div>
+
+      <div class="search_bar">
+        <input
+          id="catalogSearch"
+          type="search"
+          placeholder="Поиск игры..."
+          aria-label="Поиск игры"
+        >
+      </div>
+
+      <p id="catalogMessage">Загружаем игры...</p>
+      <div class="popular_items_list" id="catalogProducts"></div>
+    </div>
+  </main>
+
+  <script>
+    const API_BASE_URL = "http://127.0.0.1:8000";
+    const productsContainer = document.getElementById("catalogProducts");
+    const message = document.getElementById("catalogMessage");
+    const searchInput = document.getElementById("catalogSearch");
+
+    let games = [];
+
+    function renderGames(items) {
+      productsContainer.replaceChildren();
+
+      if (items.length === 0) {
+        message.textContent = "Игры не найдены";
+        return;
+      }
+
+      message.textContent = "";
+
+      for (const game of items) {
+        const card = document.createElement("article");
+        card.className = "popular_items_card";
+
+        const imageArea = document.createElement("div");
+        imageArea.className = "card_head";
+
+        if (game.image_url) {
+          const image = document.createElement("img");
+          image.className = "card_img";
+          image.src = game.image_url;
+          image.alt = game.name;
+          imageArea.appendChild(image);
+        }
+
+        const body = document.createElement("div");
+        body.className = "card_body";
+
+        const name = document.createElement("h2");
+        name.className = "card_name";
+        name.textContent = game.name;
+
+        const details = document.createElement("p");
+        details.className = "new_game_genre";
+        details.textContent =
+          `${game.genre} · ${game.platform} · ${game.release_year}`;
+
+        body.append(name, details);
+        card.append(imageArea, body);
+        productsContainer.appendChild(card);
+      }
+    }
+
+    async function loadGames() {
+      try {
+        const response = await fetch(`${API_BASE_URL}/api/games`);
+
+        if (!response.ok) {
+          throw new Error("Не удалось загрузить каталог");
+        }
+
+        games = await response.json();
+        renderGames(games);
+      } catch (error) {
+        message.textContent =
+          "Не удалось подключиться к API. Проверь, запущен ли сервер.";
+      }
+    }
+
+    searchInput.addEventListener("input", () => {
+      const query = searchInput.value.trim().toLowerCase();
+
+      const filteredGames = games.filter((game) =>
+        game.name.toLowerCase().includes(query)
+      );
+
+      renderGames(filteredGames);
+    });
+
+    loadGames();
+  </script>
+</body>
+</html>

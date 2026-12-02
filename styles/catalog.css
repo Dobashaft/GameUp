@@ -1,0 +1,52 @@
+.catalog_page {
+  min-height: 100vh;
+  padding: 120px 0 80px;
+  background:
+    radial-gradient(ellipse at 15% 10%, rgb(121 56 232 / 12%), transparent 35%),
+    #100e1b;
+}
+
+.catalog_page .popular_items_heading {
+  align-items: end;
+  margin-bottom: 24px;
+}
+
+.catalog_page .popular_items_title {
+  margin: 0;
+}
+
+.catalog_page .search_bar {
+  width: 100%;
+  max-width: 560px;
+  height: 48px;
+  margin: 0 0 24px;
+}
+
+.catalog_page #catalogMessage {
+  min-height: 22px;
+  margin-bottom: 18px;
+  color: #aaa6bb;
+  font-size: 14px;
+}
+
+.catalog_page .popular_items_list {
+  gap: 18px;
+}
+
+.catalog_page .card_head {
+  display: grid;
+  place-items: center;
+}
+
+.catalog_page .card_head:empty::after {
+  content: "🎮";
+  font-size: 44px;
+}
+
+.catalog_page .card_body {
+  min-height: 110px;
+}
+
+.catalog_page .card_name {
+  margin-bottom: 8px;
+}
