@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Каталог — GameUp</title>
+  <link rel="stylesheet" href="../styles/style.css" >
+  <link rel="stylesheet" href="../styles/catalog.css">
+</head>
+<body>
+  <header class="header">
+      <div class="container">
+        <div class="navigation">
+          <a class="logo" href="../index.html" aria-label="GameUp — главная">
+            <span class="logo_icon" aria-hidden="true">🎮</span>
+            <span>Game<span class="logo_accent">Up</span></span>
+          </a>
+
+          <nav class="nav" aria-label="Основная навигация">
+            <ul class="nav_list">
+              <li class="catalog">
+                <button
+                  class="nav_link catalog_toggle"
+                  type="button"
+                  aria-expanded="false"
+                  aria-controls="catalog_menu">
+                  Каталог
+                  <span class="catalog_arrow" aria-hidden="true">⌄</span>
+                </button>
+
+                <div class="catalog_menu" id="catalog_menu">
+                  <a href="./index.html?category=games" class="catalog_item">
+                    <span class="catalog_icon" aria-hidden="true">🎮</span>
+                    <span>
+                      <strong>Игры</strong>
+                      <small>Ключи и игровые товары</small>
+                    </span>
+                  </a>
+
+                  <a href="./index.html?category=gift-cards" class="catalog_item">
+                    <span class="catalog_icon" aria-hidden="true">🎁</span>
+                    <span>
+                      <strong>Подарочные карты</strong>
+                      <small>Карты и пополнение баланса</small>
+                    </span>
+                  </a>
+
+                  <a href="./index.html?category=subscriptions" class="catalog_item">
+                    <span class="catalog_icon" aria-hidden="true">⭐</span>
+                    <span>
+                      <strong>Подписки</strong>
+                      <small>Игровые и цифровые сервисы</small>
+                    </span>
+                  </a>
+
+                  <a href="./index.html?category=marketplace" class="catalog_item">
+                    <span class="catalog_icon" aria-hidden="true">🛒</span>
+                    <span>
+                      <strong>Торговая площадка</strong>
+                      <small>Игры, услуги и цифровые товары</small>
+                    </span>
+                  </a>
+                </div>
+              </li>
+
+              <li><a class="nav_link" href="../index.html#about">О магазине</a></li>
+              <li><a class="nav_link" href="../index.html#support">Поддержка</a></li>
+            </ul>
+          </nav>
+
+          <div class="header_actions">
+            <div class="notifications">
+              <button
+                class="bell"
+                id="notificationButton"
+                type="button"
+                aria-label="Уведомления">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9" />
+                  <path d="M10 21h4" />
+                </svg>
+                <span id="notification-count" class="badge" hidden>0</span>
+              </button>
+              <div id="notification-list" class="notification-list" aria-hidden="true">
+                Пока нет уведомлений
+              </div>
+            </div>
+
+            <div class="cart">
+              <button class="cart_button" id="cartButton" type="button" aria-label="Корзина">
+                <svg
+                  viewBox="0 0 24 24"
+                  width="24"
+                  height="24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round" 
+                  aria-hidden="true">
+                  <circle cx="9" cy="21" r="1" />
+                  <circle cx="20" cy="21" r="1" />
+                  <path d="M1 1h4l2.7 13.4a2 2 0 0 0 2 1.6h9.7a2 2 0 0 0 2-1.6L23 6H6" />
+                  <path d="M8 10h13M9 14h11" />
+                </svg>
+                <span id="cart-count" class="badge" hidden>0</span>
+              </button>
+
+              <div class="cart_panel" id="cartPanel" aria-hidden="true">
+                <h3 class="popup_title">Корзина</h3>
+                <div class="cart_items" id="cartItems"></div>
+
+                <button class="go_to_cart_button" type="button" disabled>
+                  <span>Перейти в корзину</span>
+                  <span aria-hidden="true">›</span>
+                </button>
+              </div>
+            </div>
+
+            
+
+            <button class="login_button" id="authButton" type="button">
+              Войти
+            </button>
+
+            <div class="account_control" id="accountControl" hidden>
+              <button
+                class="account_avatar_button"
+                id="accountMenuToggle"
+                type="button"
+                aria-label="Открыть меню аккаунта"
+                aria-expanded="false"
+                aria-controls="accountMenu"
+              >
+                <span class="account_avatar" id="accountAvatar">G</span>
+                <span class="account_hamburger" aria-hidden="true">
+                  <span></span>
+                  <span></span>
+                  <span></span>
+                </span>
+              </button>
+
+              <aside class="account_menu" id="accountMenu" >
+                <div class="account_menu_header">
+                  <span class="account_avatar account_avatar_small" id="accountMenuAvatar">G</span>
+                  <div>
+                    <strong id="accountUsername">Пользователь</strong>
+                    <small>Покупатель</small>
+                  </div>
+                </div>
+
+                <div class="account_menu_section">
+                  <span class="account_menu_caption">Аккаунт</span>
+                  <button class="account_menu_item" type="button" disabled>
+                    Мой профиль <small>Скоро</small>
+                  </button>
+                  <button class="account_menu_item" type="button" disabled>
+                    Мои заказы <small>Скоро</small>
+                  </button>
+                </div>
+
+                <div class="account_menu_section">
+                  <span class="account_menu_caption">Финансы</span>
+                  <div class="account_menu_item account_balance">
+                    Баланс <span>0 ₸</span>
+                  </div>
+                </div>
+
+                <button class="account_logout" id="accountLogout" type="button">
+                  Выйти из аккаунта
+                </button>
+              </aside>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+  <main class="popular_items catalog_page">
+    <div class="container">
+      <div class="popular_items_heading">
+        <div>
+          <p class="new_games_eyebrow">GAMEUP STORE</p>
+          <h1 class="popular_items_title" id="catalogTitle">Каталог</h1>
+        </div>
+      </div>
+
+      <div class="search_bar">
+        <input
+          id="catalogSearch"
+          type="search"
+          placeholder="Поиск игры..."
+          aria-label="Поиск игры">
+      </div>
+
+      <p id="catalogMessage" role="status" aria-live="polite">Загружаем игры...</p>
+      <div class="catalog_categories" id="catalogCategories">
+        <a class="category_card" href="./index.html?category=games">
+          <span class="category_icon">🎮</span>
+          <strong>Игры</strong>
+          <span data-category-count="games">Товары</span>
+        </a>
+      
+        <a class="category_card" href="./index.html?category=gift-cards">
+          <span class="category_icon">🎁</span>
+          <strong>Подарочные карты</strong>
+          <span data-category-count="gift-cards">Товары</span>
+        </a>
+      
+        <a class="category_card" href="./index.html?category=subscriptions">
+          <span class="category_icon">⭐</span>
+          <strong>Подписки</strong>
+          <span data-category-count="subscriptions">Товары</span>
+        </a>
+      
+        <a class="category_card" href="./index.html?category=marketplace">
+          <span class="category_icon">🛒</span>
+          <strong>Торговая площадка</strong>
+          <span data-category-count="marketplace">Товары</span>
+        </a>
+      </div>
+
+      <div class="catalog_subcategories" id="catalogSubcategories" hidden></div>
+
+      <a class="all_categories_link" id="allCategoriesLink" href="./index.html" hidden>
+        ← Все категории
+      </a>
+      <div class="popular_items_list" id="catalogProducts"></div>
+    </div>
+  </main>
+
+  <div class="auth_overlay" id="authOverlay" hidden>
+    <section
+      class="auth_modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="authTitle">
+      <button class="auth_close" id="authClose" type="button" aria-label="Закрыть окно">
+        ×
+      </button>
+
+      <h2 class="auth_title" id="authTitle">Вход в GameUp</h2>
+      <p class="auth_description" id="authDescription">Войдите, чтобы продолжить</p>
+
+      <form class="auth_form" id="authForm">
+        <label class="auth_label">
+          <span id="authUsernameLabel">Имя пользователя</span>
+          <input
+            class="auth_input"
+            name="username"
+            type="text"
+            minlength="3"
+            maxlength="30"
+            autocomplete="username"
+            required
+          >
+        </label>
+
+        <label class="auth_label" id="authEmailField" hidden>
+          Email
+          <input
+            class="auth_input"
+            name="email"
+            type="email"
+            maxlength="254"
+            autocomplete="email"
+            required
+          >
+        </label>
+
+        <label class="auth_label">
+          Пароль
+          <input
+            class="auth_input"
+            name="password"
+            type="password"
+            minlength="8"
+            maxlength="128"
+            autocomplete="current-password"
+            required
+          >
+        </label>
+
+        <button class="auth_submit" id="authSubmit" type="submit">Войти</button>
+        <p class="auth_message" id="authMessage" role="status"></p>
+      </form>
+
+      <button class="auth_switch" id="authSwitch" type="button">
+        Нет аккаунта? Зарегистрироваться
+      </button>
+    </section> 
+  </div>
+
+  <script type="module" src="../scripts/catalog.js"></script>
+</body>
+</html>

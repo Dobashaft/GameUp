@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GameUp</title>
+  <link rel="stylesheet" href="./styles/style.css">
+</head>
+<body>
+  <div class="background_image">
+    <header class="header">
+      <div class="container">
+        <div class="navigation">
+          <a class="logo" href="./index.html" aria-label="GameUp — главная">
+            <span class="logo_icon" aria-hidden="true">🎮</span>
+            <span>Game<span class="logo_accent">Up</span></span>
+          </a>
+
+          <nav class="nav" aria-label="Основная навигация">
+            <ul class="nav_list">
+              <li class="catalog">  
+                <button
+                  class="nav_link catalog_toggle"
+                  type="button"
+                  aria-expanded="false"
+                  aria-controls="catalog_menu"
+                >
+                  Каталог
+                  <span class="catalog_arrow" aria-hidden="true">⌄</span>
+                </button>
+
+                <div class="catalog_menu" id="catalog_menu">
+                  <a href="./catalog/index.html?category=games" class="catalog_item">
+                    <span class="catalog_icon" aria-hidden="true">🎮</span>
+                    <span>
+                      <strong>Игры</strong>
+                      <small>Ключи и игровые товары</small>
+                    </span>
+                  </a>
+
+                  <a href="./catalog/index.html?category=gift-cards" class="catalog_item">
+                    <span class="catalog_icon" aria-hidden="true">🎁</span>
+                    <span>
+                      <strong>Подарочные карты</strong>  
+                      <small>Карты и пополнение баланса</small>
+                    </span>
+                  </a>
+
+                  <a href="./catalog/index.html?category=subscriptions" class="catalog_item">
+                    <span class="catalog_icon" aria-hidden="true">⭐</span>
+                    <span>
+                      <strong>Подписки</strong>
+                      <small>Игровые и цифровые сервисы</small>
+                    </span>
+                  </a>
+
+                  <a href="./catalog/index.html?category=marketplace" class="catalog_item">
+                    <span class="catalog_icon" aria-hidden="true">🛒</span>
+                    <span>
+                      <strong>Торговая площадка</strong>
+                      <small>Игры, услуги и цифровые товары</small>
+                    </span>
+                  </a>
+                </div>
+              </li>
+
+              <li><a class="nav_link" href="#about">О магазине</a></li>
+              <li><a class="nav_link" href="#support">Поддержка</a></li>
+            </ul>
+          </nav>
+
+          <div class="header_actions">
+            <div class="notifications">
+              <button
+                class="bell"
+                id="notificationButton"
+                type="button"
+                aria-label="Уведомления"
+              >
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9" />
+                  <path d="M10 21h4" />
+                </svg>
+                <span id="notification-count" class="badge" hidden>0</span>
+              </button>
+              <div id="notification-list" class="notification-list" aria-hidden="true">
+                Пока нет уведомлений
+              </div>
+            </div>
+
+            <div class="cart">
+              <button class="cart_button" id="cartButton" type="button" aria-label="Корзина">
+                <svg
+                  viewBox="0 0 24 24"
+                  width="24"
+                  height="24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true">
+                  <circle cx="9" cy="21" r="1" />
+                  <circle cx="20" cy="21" r="1" />
+                  <path d="M1 1h4l2.7 13.4a2 2 0 0 0 2 1.6h9.7a2 2 0 0 0 2-1.6L23 6H6" />
+                  <path d="M8 10h13M9 14h11" />
+                </svg>
+                <span id="cart-count" class="badge" hidden>0</span>
+              </button>
+
+              <div class="cart_panel" id="cartPanel" aria-hidden="true">
+                <h3 class="popup_title">Корзина</h3>
+                <div class="cart_items" id="cartItems"></div>
+                <button class="go_to_cart_button" type="button" disabled>
+                  Перейти в корзину — скоро
+                </button>
+              </div>
+            </div>
+
+            <button class="login_button" id="authButton" type="button">
+              Войти
+            </button>
+
+            <div class="account_control" id="accountControl" hidden>
+              <button
+                class="account_avatar_button"
+                id="accountMenuToggle"
+                type="button"
+                aria-label="Открыть меню аккаунта"
+                aria-expanded="false"
+                aria-controls="accountMenu">
+                <span class="account_avatar" id="accountAvatar">G</span>
+                <span class="account_hamburger" aria-hidden="true">
+                  <span></span>
+                  <span></span>
+                  <span></span>
+                </span>
+              </button>
+
+              <aside class="account_menu" id="accountMenu" >
+                <div class="account_menu_header">
+                  <span class="account_avatar account_avatar_small" id="accountMenuAvatar">G</span>
+                  <div>
+                    <strong id="accountUsername">Пользователь</strong>
+                    <small>Покупатель</small>
+                  </div>
+                </div>
+
+                <div class="account_menu_section">
+                  <span class="account_menu_caption">Аккаунт</span>
+                  <button class="account_menu_item" type="button" disabled>
+                    Мой профиль <small>Скоро</small>
+                  </button>
+                  <button class="account_menu_item" type="button" disabled>
+                    Мои заказы <small>Скоро</small>
+                  </button>
+                </div>
+
+                <div class="account_menu_section">
+                  <span class="account_menu_caption">Финансы</span>
+                  <div class="account_menu_item account_balance">
+                    Баланс <span>0 ₸</span>
+                  </div>
+                </div>
+
+                <button class="account_logout" id="accountLogout" type="button">
+                  Выйти из аккаунта
+                </button>
+              </aside>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <div class="search_bar">
+      <span class="search_icon" aria-hidden="true"></span>
+      <input
+        id="homeSearch"
+        type="search"
+        placeholder="Поиск игр и подарочных карт..."
+        aria-label="Поиск по каталогу">
+    </div>
+
+    <section class="page_content">
+      <div class="container">
+        <div class="main_inner">
+          <h1 class="main_title">
+            Добро пожаловать в Game<span class="logo_accent">Up</span>
+          </h1>
+          <p class="main_subtitle">
+            Выбери раздел в каталоге, чтобы посмотреть цифровые товары.
+          </p>
+          <div class="main_buttons">
+            <a class="main_button" href="./catalog/index.html">Перейти в каталог</a>
+            <a class="main_button main_button_secondary" href="#about">О магазине</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <section class="popular_items" id="catalog"> 
+    <div class="container">
+      <div class="popular_items_inner">
+        <div class="popular_items_heading">
+          <h2 class="popular_items_title">Популярные товары</h2>  
+          <a class="popular_items_action" href="./catalog/index.html">
+            Смотреть все <span aria-hidden="true">›</span>
+          </a>
+        </div>
+
+        <div class="popular_items_list">
+          <article class="popular_items_card">
+            <div class="card_head">
+              <img
+                src="./img/steam-gift-card.jpg"
+                alt="Steam Gift Card $20"
+                class="card_img">
+              <button class="favorite_button" type="button" aria-label="Добавить в избранное" aria-pressed="false">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z" />
+                </svg>
+              </button>
+            </div>
+            <div class="card_body">
+              <h3 class="card_name">Steam Gift Card $20</h3>
+              <div class="card_bottom">
+                <span class="card_price">14 990 ₸</span>
+                <button class="card_buy" type="button" data-href="./catalog/index.html?category=gift-cards">Подробнее</button>
+              </div>
+            </div>
+          </article> 
+
+          <article class="popular_items_card">
+            <div class="card_head">
+              <img
+                src="./img/ps-plus.jpg"
+                alt="PlayStation Plus — 12 месяцев"
+                class="card_img">
+              <button class="favorite_button" type="button" aria-label="Добавить в избранное" aria-pressed="false">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z" />
+                </svg>
+              </button>
+            </div>
+            <div class="card_body">
+              <h3 class="card_name">PlayStation Plus — 12 месяцев</h3>
+              <div class="card_bottom">
+                <span class="card_price">19 990 ₸</span>
+                <button class="card_buy" type="button" data-href="./catalog/index.html?category=subscriptions">Подробнее</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="popular_items_card">
+            <div class="card_head">
+              <img src="./img/roblox-gift-card.jpg" alt="Roblox Gift Card $25" class="card_img">
+              <button class="favorite_button" type="button" aria-label="Добавить в избранное" aria-pressed="false">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z" />
+                </svg>
+              </button>
+            </div>
+            <div class="card_body">
+              <h3 class="card_name">Roblox Gift Card $25</h3>
+              <div class="card_bottom">
+                <span class="card_price">13 990 ₸</span>
+                <button class="card_buy" type="button" data-href="./catalog/index.html?category=gift-cards">Подробнее</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="popular_items_card">
+            <div class="card_head">
+              <img src="./img/spotify-premium.jpg" alt="Spotify Premium — 12 месяцев" class="card_img">
+              <button class="favorite_button" type="button" aria-label="Добавить в избранное" aria-pressed="false">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z" />
+                </svg>
+              </button>
+            </div>
+            <div class="card_body">
+              <h3 class="card_name">Spotify Premium — 12 месяцев</h3>
+              <div class="card_bottom">
+                <span class="card_price">12 990 ₸</span>
+                <button class="card_buy" type="button" data-href="./catalog/index.html?category=subscriptions">Подробнее</button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="store_benefits" id="about">
+    <div class="container">
+      <div class="store_benefits_list">
+        <article class="store_benefit">
+          <div class="store_benefit_icon" aria-hidden="true">🛡️</div>
+          <h2 class="store_benefit_title">Защита покупателя</h2>
+          <p class="store_benefit_text">Безопасные платежи и защита ваших данных</p>
+        </article>
+        <article class="store_benefit">
+          <div class="store_benefit_icon" aria-hidden="true">💳</div>
+          <h2 class="store_benefit_title">Удобная оплата</h2>
+          <p class="store_benefit_text">Популярные способы оплаты в одном месте</p>
+        </article>
+        <article class="store_benefit">
+          <div class="store_benefit_icon" aria-hidden="true">👤</div>
+          <h2 class="store_benefit_title">Поддержка 24/7</h2>
+          <p class="store_benefit_text">Поможем с покупкой в любое время</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="new_games" id="new-games">
+    <div class="container">
+      <div class="new_games_heading">
+        <div>
+          <p class="new_games_eyebrow">СВЕЖИЕ РЕЛИЗЫ</p>
+          <h2 class="new_games_title">Новые игры</h2>
+        </div>
+        <a class="popular_items_action" href="./catalog/index.html">
+          Смотреть все <span aria-hidden="true">›</span>
+        </a>
+      </div>
+
+      <div class="new_games_list">
+        <article class="new_game_card">
+          <div class="new_game_art new_game_art_one">
+            <span class="new_game_badge">НОВИНКА</span>
+            <span class="new_game_art_title">Gears of War<br>E-Day</span>
+            <button class="new_game_cart_button" type="button" aria-pressed="false">Добавить в корзину</button>
+          </div>
+          <div class="new_game_info">
+            <div>
+              <h3 class="new_game_name">Gears of War: E-Day</h3>
+              <p class="new_game_genre">Шутер · Экшен</p>
+            </div>
+            <span class="new_game_platform">PC</span>
+          </div>
+        </article>
+
+        <article class="new_game_card">
+          <div class="new_game_art new_game_art_two">
+            <span class="new_game_badge">НОВИНКА</span>
+            <span class="new_game_art_title">CONTROL<br>RESONANT</span>
+            <button class="new_game_cart_button" type="button" aria-pressed="false">Добавить в корзину</button>
+          </div>
+          <div class="new_game_info">
+            <div>
+              <h3 class="new_game_name">Control: Resonant</h3>
+              <p class="new_game_genre">RPG · Экшен</p>
+            </div>
+            <span class="new_game_platform">PC</span>
+          </div>
+        </article>
+
+        <article class="new_game_card">
+          <div class="new_game_art new_game_art_three">
+            <span class="new_game_badge">НОВИНКА</span>
+            <span class="new_game_art_title">WILD<br>HORIZON</span>
+            <button class="new_game_cart_button" type="button" aria-pressed="false">Добавить в корзину</button>
+          </div>
+          <div class="new_game_info">
+            <div>
+              <h3 class="new_game_name">Wild Horizon</h3>
+              <p class="new_game_genre">Открытый мир · Экшен</p>
+            </div>
+            <span class="new_game_platform">PC</span>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer" id="support">
+    <div class="container">
+      <p>GameUp — игры и цифровые товары</p>
+    </div>
+  </footer>
+
+  <div class="auth_overlay" id="authOverlay" hidden>
+    <section
+      class="auth_modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="authTitle"
+    >
+      <button class="auth_close" id="authClose" type="button" aria-label="Закрыть окно">
+        ×
+      </button>
+
+      <h2 class="auth_title" id="authTitle">Вход в GameUp</h2>
+      <p class="auth_description" id="authDescription">Войдите, чтобы продолжить</p>
+
+      <form class="auth_form" id="authForm">
+        <label class="auth_label">
+          <span id="authUsernameLabel">Имя пользователя</span>
+          <input
+            class="auth_input"
+            name="username"
+            type="text"
+            minlength="3"
+            maxlength="30"
+            autocomplete="username"
+            required
+          >
+        </label>
+
+        <label class="auth_label" id="authEmailField" hidden>
+          Email
+          <input
+            class="auth_input"
+            name="email"
+            type="email"
+            maxlength="254"
+            autocomplete="email"
+            required
+          >
+        </label>
+
+        <label class="auth_label">
+          Пароль
+          <input
+            class="auth_input"
+            name="password"
+            type="password"
+            minlength="8"
+            maxlength="128"
+            autocomplete="current-password"
+            required
+          >
+        </label>
+
+        <button class="auth_submit" id="authSubmit" type="submit">Войти</button>
+        <p class="auth_message" id="authMessage" role="status"></p>
+      </form>
+
+      <button class="auth_switch" id="authSwitch" type="button">
+        Нет аккаунта? Зарегистрироваться
+      </button>
+    </section> 
+  </div>
+
+  <script src="./scripts/main.js" type="module"></script>
+</body>
+</html>
